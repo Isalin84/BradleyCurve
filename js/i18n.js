@@ -1,15 +1,63 @@
-/* Bradley Curve interactive guide. All UI text and stage content, RU + EN. */
+/* Bradley Curve interactive guide. All UI text and content, RU + EN. */
 
 const I18N = {
   ru: {
     docTitle: 'Кривая Брэдли: интерактивный гид по культуре безопасности',
+    decimal: ',',
     ui: {
-      brandName: 'Best Practice',
+      /* header + nav */
+      slogan: 'Экспертиза × Инновации × Результат',
+      navCurve: 'Кривая',
+      navStages: 'Стадии',
+      navEffect: 'Эффект',
+      navCases: 'Кейсы',
+      navTest: 'Тест',
+      menuOpen: 'Меню',
+      soundLabel: 'Звук',
+      soundOnTitle: 'Выключить звук',
+      soundOffTitle: 'Включить звук',
+      langLabel: 'Язык',
+
+      /* hero */
+      heroKicker: 'Модель зрелости культуры безопасности · DuPont, 1995',
       heroTitle: 'Кривая Брэдли',
-      heroLead: 'Интерактивная модель зрелости культуры безопасности. Выберите стадию на кривой и посмотрите, что на ней делают рядовые работники, линейные руководители и высшее руководство.',
-      modelNote: 'Модель разработана в DuPont в 1995 году. Смысл простой: чем зрелее культура безопасности, тем ниже травматизм.',
+      heroLead: 'Четыре стадии зрелости культуры безопасности и то, что на каждой из них делают работники, линейные руководители и высшее руководство. Ведите курсор по кривой, открывайте стадии, проходите тест.',
+      heroNote: 'Чем зрелее культура, тем ниже травматизм и тем выше производительность. Это подтверждают публичные кейсы компаний, а не только теория.',
+      ctaTest: 'Пройти тест зрелости',
+      ctaCurve: 'Изучить кривую',
+      scrollHint: 'Листайте',
+      heroStats: [
+        { prefix: '', num: 4, decimals: 0, suffix: '', label: 'стадии зрелости', note: 'от реактивной до взаимозависимой' },
+        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'травмы с потерей времени', note: 'Alcoa, 1987–2000' },
+        { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'производительность на сотрудника', note: 'Alcoa, тот же период' },
+        { prefix: '', num: 2.2, decimals: 1, suffix: ' €', label: 'отдачи на 1 € профилактики', note: 'исследование ISSA и DGUV' }
+      ],
+
+      /* curve block */
+      curveKicker: 'Интерактивная кривая',
+      curveHeading: 'Две линии, которые идут навстречу',
+      curveLead: 'По мере роста зрелости травматизм падает, а производительность и эффективность растут. Наведите курсор на график, чтобы увидеть срез, или выберите стадию.',
       axisY: 'Травматизм',
       axisX: 'Зрелость культуры безопасности',
+      axisY2: 'Производительность',
+      legendInjury: 'Травматизм',
+      legendProd: 'Производительность и эффективность',
+      toggleProd: 'Производительность',
+      toggleZones: 'Зоны стадий',
+      tourPlay: 'Проиграть путь',
+      tourStop: 'Остановить',
+      scrubHint: 'Ведите курсор по графику',
+      scrubHintTouch: 'Коснитесь графика, чтобы выбрать стадию',
+      readoutInjury: 'Травматизм',
+      readoutProd: 'Производительность',
+      readoutLow: 'низкий',
+      readoutHigh: 'высокая',
+      curveNote: 'График показывает направление и соотношение, а не измеренные данные вашего предприятия. Проверяемые цифры собраны в разделе «Кейсы».',
+      maturityLabel: 'Шкала зрелости',
+
+      /* stage panel */
+      stageOf: 'Стадия',
+      sideOpen: 'Открыть стадию',
       trirNote: 'TRIR - число регистрируемых травм на 200 тысяч отработанных часов.',
       phrasesHeading: 'Как здесь говорят',
       rolesHeading: 'Кто и что делает на этой стадии',
@@ -17,18 +65,148 @@ const I18N = {
       nextLabel: 'Шаг вперёд',
       transitionHeadingNext: 'Как перейти на следующую стадию',
       transitionHeadingHold: 'Как удержать результат',
+      prevStage: 'Предыдущая стадия',
+      nextStage: 'Следующая стадия',
+      roleLabels: ['Рядовые работники', 'Линейные руководители', 'Высшее руководство'],
+
+      /* effect block */
+      effectKicker: 'Эффект',
+      effectHeading: 'Растёт не только безопасность',
+      effectLead: 'Кривая Брэдли обычно показывает один график: травматизм. На практике вместе с ним меняется вся операционная картина. Ниже цифры из публичных кейсов и исследований, ссылки на источники в разделе «Кейсы».',
+      effectMetrics: [
+        { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'производительность на сотрудника', src: 'Alcoa, 1987–2000' },
+        { prefix: '×', num: 9, decimals: 0, suffix: '', label: 'рост капитализации компании', src: 'Alcoa: 3 → 27,5 млрд $' },
+        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'частота травм с потерей времени', src: 'Alcoa: 1,86 → 0,23' },
+        { prefix: '', num: 2.2, decimals: 1, suffix: ' €', label: 'отдачи на каждый 1 € профилактики', src: 'ISSA и DGUV, 15 стран' }
+      ],
+      effectMechHeading: 'Почему вместе с безопасностью растёт эффективность',
+      effectMechLead: 'Механика простая. Зрелая культура убирает из работы то, что мешает и людям, и производству.',
+      effectMech: [
+        {
+          t: 'Меньше аварийных остановок',
+          d: 'Опасную ситуацию замечают до поломки. Оборудование работает по плану, а не встаёт на внеплановый ремонт.'
+        },
+        {
+          t: 'Люди говорят о проблемах',
+          d: 'Там, где за сообщение не наказывают, руководитель видит сбои процесса в реальном времени. Это тот же поток данных, что нужен для роста качества.'
+        },
+        {
+          t: 'Руководитель стал наставником',
+          d: 'Меньше карательного контроля, меньше переделок и текучести. Новичок выходит на норму быстрее.'
+        },
+        {
+          t: 'Порядок на рабочем месте',
+          d: 'Свободные проходы, инструмент на месте, понятные операции. Это одновременно безопасность и производительность.'
+        }
+      ],
+      effectQuote: 'Если вы хотите понять, как идут дела у Alcoa, смотрите на наши показатели безопасности.',
+      effectQuoteAuthor: 'Пол О\'Нил, генеральный директор Alcoa, 1987',
+
+      /* cases */
+      casesKicker: 'Проверяемые цифры',
+      casesHeading: 'Кейсы и исследования',
+      casesLead: 'Пять источников, на которые можно ссылаться в разговоре с руководством: два корпоративных кейса, международное исследование, оценка регулятора и российская отчётность.',
+      casesFactsLabel: 'Цифры',
+      casesTakeLabel: 'Что из этого следует',
+      casesLink: 'Открыть источник',
+      casesDisclaimer: 'Цифры приведены по публичным материалам компаний, исследовательских организаций и регуляторов. Даты обращения к источникам: июль 2026 года.',
+      cases: [
+        {
+          org: 'Alcoa',
+          period: '1987–2000',
+          title: 'Безопасность как единственный приоритет первого дня',
+          facts: [
+            'Частота травм с потерей рабочего времени: 1,86 → 0,23, то есть минус 89%',
+            'Производительность на сотрудника: плюс 45%',
+            'Капитализация: 3 млрд $ → 27,5 млрд $',
+            'Чистая прибыль: 200 млн $ → около 1,5 млрд $'
+          ],
+          take: 'Пол О\'Нил начал не с маржи и не с доли рынка. Он выбрал показатель, который касается каждого работника, и через него перестроил управляемость всей компании.',
+          url: 'https://www.forbes.com/sites/roddwagner/2019/01/22/have-we-learned-the-alcoa-keystone-habit-lesson/',
+          host: 'forbes.com'
+        },
+        {
+          org: 'DuPont / dss+',
+          period: '1995 - настоящее время',
+          title: 'Компания, которая построила эту кривую',
+          facts: [
+            'Кривая Брэдли разработана внутри DuPont в 1995 году на основе собственной практики',
+            'Модель описывает четыре стадии: реактивная, зависимая, независимая, взаимозависимая',
+            'Авторы связывают движение по кривой с ростом качества, эффективности и производительности'
+          ],
+          take: 'Модель родилась не в академии, а в химической компании, где цена ошибки измеряется жизнями. Поэтому в ней нет описания идеала, зато есть описание переходов.',
+          url: 'https://www.consultdss.com/dupont-bradley-curve/',
+          host: 'consultdss.com'
+        },
+        {
+          org: 'ISSA и DGUV',
+          period: 'исследование, 15 стран',
+          title: 'Return on Prevention: сколько приносит профилактика',
+          facts: [
+            'Каждый 1 € на профилактику в расчёте на работника в год даёт около 2,20 € отдачи',
+            'Опрошены более 300 компаний в 15 странах',
+            'Учтены прямые и косвенные эффекты: простои, качество, репутация, страховые платежи'
+          ],
+          take: 'Это ответ финансовому директору на вопрос «зачем платить за то, чего не случилось». Соотношение считали не консультанты по продаже услуг, а система социального страхования.',
+          url: 'https://www.issa.int/node/25672',
+          host: 'issa.int'
+        },
+        {
+          org: 'OSHA, США',
+          period: 'оценка регулятора',
+          title: 'Business Case for Safety and Health',
+          facts: [
+            'Отдача от работающей программы безопасности: 4–6 $ на каждый вложенный 1 $',
+            'Косвенные потери от травмы обычно кратно выше прямых выплат',
+            'Регулятор отдельно называет рост производительности и качества среди эффектов'
+          ],
+          take: 'Даже надзорный орган строит аргумент не через штрафы, а через экономику предприятия. Полезно, когда безопасность в бюджете идёт строкой расходов.',
+          url: 'https://www.osha.gov/businesscase',
+          host: 'osha.gov'
+        },
+        {
+          org: 'Северсталь',
+          period: '2024 год',
+          title: 'Российская отчётность: безопасность в квартальном релизе',
+          facts: [
+            'LTIFR за 12 месяцев 2024 года: 0,44, снижение на 25% год к году',
+            'LTIFR в 4 квартале 2024 года: 0,63, снижение на 48% год к году',
+            'Показатель считается вместе с подрядчиками'
+          ],
+          take: 'Крупная российская компания публикует травматизм рядом с выручкой и EBITDA. Это признак того, что показатель считают управленческим, а не отчётным.',
+          url: 'https://severstal.com/rus/media/archive/operatsionnye-i-finansovye-rezultaty-severstali-za-4-kv-i-12-mes-2024-goda/',
+          host: 'severstal.com'
+        }
+      ],
+
+      /* quiz */
+      quizKicker: 'Самопроверка',
       quizHeading: 'На какой стадии ваша организация?',
-      quizLead: 'Восемь вопросов о том, как у вас устроена повседневная работа. Отвечайте честно, выбирайте то, что ближе к реальности, а не к желаемому.',
+      quizLead: 'Восемь вопросов о том, как у вас устроена повседневная работа. Отвечайте честно, выбирайте то, что ближе к реальности, а не к желаемому. Займёт две минуты.',
+      quizBullets: [
+        '8 вопросов, по одному на экране',
+        'Результат сразу, без регистрации',
+        'Ответы никуда не отправляются'
+      ],
+      quizStart: 'Начать тест',
       quizDisclaimer: 'Тест ориентировочный. Он показывает направление для размышлений и не заменяет полноценную оценку культуры безопасности: аудит, опросы восприятия и работу с экспертами.',
-      quizSubmit: 'Показать результат',
-      quizUnanswered: 'Ответьте на все вопросы, осталось:',
-      quizResultTitle: 'Ваш ориентир',
+      quizStepOf: 'Вопрос {n} из {total}',
+      quizBack: 'Назад',
+      quizNextQ: 'Дальше',
+      quizClose: 'Закрыть',
+      quizCloseTitle: 'Закрыть тест',
+      quizHint: 'Выберите вариант или нажмите цифру от 1 до 4',
+      quizResultLabel: 'Ваш ориентир',
+      quizResultTitle: 'Результат',
       quizShowOnCurve: 'Посмотреть эту стадию на кривой',
+      quizRestart: 'Пройти заново',
+      quizProgressLabel: 'Прогресс теста',
+
+      /* footer */
       footerCreated: 'Создано с Best Practice AI',
-      footerTagline: 'Экспертиза × Искусственный интеллект × Результат',
-      footerSources: 'По материалам DuPont / dss+ и отраслевых публикаций о кривой Брэдли.',
-      langLabel: 'Язык',
-      roleLabels: ['Рядовые работники', 'Линейные руководители', 'Высшее руководство']
+      footerTagline: 'Экспертиза × Инновации × Результат',
+      footerSources: 'По материалам DuPont / dss+, ISSA, OSHA и публичной отчётности компаний. Модель кривой Брэдли принадлежит DuPont.',
+      footerRights: 'Best Practice · Иван Салин'
     },
     stages: [
       {
@@ -36,6 +214,7 @@ const I18N = {
         short: 'Реактивная',
         tagline: 'Инстинкт вместо системы',
         trir: 'TRIR выше 4.0, показатель скачет',
+        zone: 'Красная зона',
         desc: 'Безопасностью никто не управляет. Травмы считают невезением или платой за профессию. Меры принимают после несчастного случая, а до него надеются, что пронесёт.',
         phrases: [
           '«Несчастные случаи - норма в нашей работе»',
@@ -88,6 +267,7 @@ const I18N = {
         short: 'Зависимая',
         tagline: 'Надзор и правила',
         trir: 'TRIR от 1.0 до 2.0, кривая выходит на плато',
+        zone: 'Оранжевая зона',
         desc: 'Безопасность держится на контроле. Правила, инструкции и дисциплина снижают травматизм, но стоит надзору ослабнуть, и люди возвращаются к старым привычкам. Дальше система на страхе не растёт.',
         phrases: [
           '«Соблюдай правила!»',
@@ -142,6 +322,7 @@ const I18N = {
         short: 'Независимая',
         tagline: 'Личная ответственность',
         trir: 'TRIR от 0.4 до 0.8, устойчивое снижение',
+        zone: 'Синяя зона',
         desc: 'Работник отвечает за себя сам. Каску надевают потому, что дорога жизнь, а не из страха перед штрафом. Травматизм заметно падает, но каждый пока сам за себя.',
         phrases: [
           '«Береги себя»',
@@ -195,6 +376,7 @@ const I18N = {
         short: 'Взаимозависимая',
         tagline: 'Общая ответственность',
         trir: 'TRIR ниже 0.2, устойчиво около нуля',
+        zone: 'Зелёная зона',
         desc: 'Безопасность стала общим делом и частью характера компании. Люди берегут друг друга, замечание коллеги принимают с благодарностью. Травматизм держится около нуля.',
         phrases: [
           '«Безопасность - это то, как мы работаем и думаем»',
@@ -335,13 +517,57 @@ const I18N = {
 
   en: {
     docTitle: 'The Bradley Curve: an interactive safety culture guide',
+    decimal: '.',
     ui: {
-      brandName: 'Best Practice',
+      slogan: 'Expertise × Innovation × Results',
+      navCurve: 'Curve',
+      navStages: 'Stages',
+      navEffect: 'Effect',
+      navCases: 'Cases',
+      navTest: 'Test',
+      menuOpen: 'Menu',
+      soundLabel: 'Sound',
+      soundOnTitle: 'Turn sound off',
+      soundOffTitle: 'Turn sound on',
+      langLabel: 'Language',
+
+      heroKicker: 'Safety culture maturity model · DuPont, 1995',
       heroTitle: 'The Bradley Curve',
-      heroLead: 'An interactive model of safety culture maturity. Pick a stage on the curve to see what frontline workers, line managers, and senior leaders do at each one.',
-      modelNote: 'DuPont built this model in 1995. The idea is simple: the more mature the safety culture, the lower the injury rate.',
+      heroLead: 'Four stages of safety culture maturity, and what frontline workers, line managers, and senior leaders do at each one. Move the cursor along the curve, open a stage, take the test.',
+      heroNote: 'The more mature the culture, the lower the injury rate and the higher the productivity. Public company cases back this up, not only theory.',
+      ctaTest: 'Take the maturity test',
+      ctaCurve: 'Explore the curve',
+      scrollHint: 'Scroll',
+      heroStats: [
+        { prefix: '', num: 4, decimals: 0, suffix: '', label: 'maturity stages', note: 'reactive to interdependent' },
+        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'lost-workday injuries', note: 'Alcoa, 1987–2000' },
+        { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'productivity per employee', note: 'Alcoa, same period' },
+        { prefix: '', num: 2.2, decimals: 1, suffix: ' €', label: 'returned per €1 of prevention', note: 'ISSA and DGUV study' }
+      ],
+
+      curveKicker: 'Interactive curve',
+      curveHeading: 'Two lines moving toward each other',
+      curveLead: 'As maturity grows, injuries fall while productivity and efficiency rise. Hover the chart for a cross-section, or pick a stage.',
       axisY: 'Injury rate',
       axisX: 'Safety culture maturity',
+      axisY2: 'Productivity',
+      legendInjury: 'Injury rate',
+      legendProd: 'Productivity and efficiency',
+      toggleProd: 'Productivity',
+      toggleZones: 'Stage zones',
+      tourPlay: 'Play the journey',
+      tourStop: 'Stop',
+      scrubHint: 'Move the cursor across the chart',
+      scrubHintTouch: 'Tap the chart to pick a stage',
+      readoutInjury: 'Injury rate',
+      readoutProd: 'Productivity',
+      readoutLow: 'low',
+      readoutHigh: 'high',
+      curveNote: 'The chart shows direction and proportion, not measured data from your site. Verifiable figures are in the Cases section.',
+      maturityLabel: 'Maturity scale',
+
+      stageOf: 'Stage',
+      sideOpen: 'Open the stage',
       trirNote: 'TRIR is the number of recordable injuries per 200,000 hours worked.',
       phrasesHeading: 'What people say here',
       rolesHeading: 'Who does what at this stage',
@@ -349,18 +575,144 @@ const I18N = {
       nextLabel: 'The step forward',
       transitionHeadingNext: 'How to reach the next stage',
       transitionHeadingHold: 'How to hold the ground',
+      prevStage: 'Previous stage',
+      nextStage: 'Next stage',
+      roleLabels: ['Frontline workers', 'Line managers', 'Senior leadership'],
+
+      effectKicker: 'Effect',
+      effectHeading: 'Safety is not the only thing that grows',
+      effectLead: 'The Bradley Curve usually shows one line: injuries. In practice the whole operating picture moves with it. The figures below come from public cases and research; sources are in the Cases section.',
+      effectMetrics: [
+        { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'productivity per employee', src: 'Alcoa, 1987–2000' },
+        { prefix: '×', num: 9, decimals: 0, suffix: '', label: 'growth in market value', src: 'Alcoa: $3bn → $27.5bn' },
+        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'lost-workday injury rate', src: 'Alcoa: 1.86 → 0.23' },
+        { prefix: '', num: 2.2, decimals: 1, suffix: ' €', label: 'returned per €1 of prevention', src: 'ISSA and DGUV, 15 countries' }
+      ],
+      effectMechHeading: 'Why efficiency rises together with safety',
+      effectMechLead: 'The mechanics are plain. A mature culture removes the things that get in the way of both people and production.',
+      effectMech: [
+        {
+          t: 'Fewer emergency stops',
+          d: 'Hazards get spotted before the breakdown. Equipment runs to plan instead of going into unplanned repair.'
+        },
+        {
+          t: 'People talk about problems',
+          d: 'Where reporting is not punished, a manager sees process failures in real time. That is the same data stream quality improvement needs.'
+        },
+        {
+          t: 'The supervisor became a coach',
+          d: 'Less punitive control means less rework and lower turnover. New hires reach the standard faster.'
+        },
+        {
+          t: 'Order at the workplace',
+          d: 'Clear walkways, tools in place, operations people understand. That is safety and productivity at the same time.'
+        }
+      ],
+      effectQuote: 'If you want to understand how Alcoa is doing, you need to look at our workplace safety figures.',
+      effectQuoteAuthor: 'Paul O\'Neill, CEO of Alcoa, 1987',
+
+      casesKicker: 'Verifiable figures',
+      casesHeading: 'Cases and research',
+      casesLead: 'Five sources you can cite in a conversation with leadership: two corporate cases, an international study, a regulator\'s estimate, and Russian corporate reporting.',
+      casesFactsLabel: 'Figures',
+      casesTakeLabel: 'What follows from it',
+      casesLink: 'Open the source',
+      casesDisclaimer: 'Figures are taken from public materials published by companies, research bodies, and regulators. Sources accessed in July 2026.',
+      cases: [
+        {
+          org: 'Alcoa',
+          period: '1987–2000',
+          title: 'Safety as the only priority of day one',
+          facts: [
+            'Lost-workday injury rate: 1.86 → 0.23, a drop of 89%',
+            'Productivity per employee: up 45%',
+            'Market value: $3bn → $27.5bn',
+            'Net income: $200m → close to $1.5bn'
+          ],
+          take: 'Paul O\'Neill did not start with margin or market share. He picked the one metric that touches every worker and used it to rebuild how the whole company was run.',
+          url: 'https://www.forbes.com/sites/roddwagner/2019/01/22/have-we-learned-the-alcoa-keystone-habit-lesson/',
+          host: 'forbes.com'
+        },
+        {
+          org: 'DuPont / dss+',
+          period: '1995 to today',
+          title: 'The company that built this curve',
+          facts: [
+            'The Bradley Curve was created inside DuPont in 1995, based on its own practice',
+            'The model describes four stages: reactive, dependent, independent, interdependent',
+            'Its authors link movement along the curve to gains in quality, efficiency, and productivity'
+          ],
+          take: 'The model came out of a chemical company where the cost of a mistake is measured in lives, not out of a university. That is why it describes transitions rather than an ideal.',
+          url: 'https://www.consultdss.com/dupont-bradley-curve/',
+          host: 'consultdss.com'
+        },
+        {
+          org: 'ISSA and DGUV',
+          period: 'study, 15 countries',
+          title: 'Return on Prevention: what prevention pays back',
+          facts: [
+            'Every €1 per employee per year spent on prevention returns about €2.20',
+            'More than 300 companies in 15 countries were surveyed',
+            'Direct and indirect effects counted: downtime, quality, reputation, insurance premiums'
+          ],
+          take: 'This answers the CFO question about paying for something that did not happen. The ratio was calculated by the social insurance system, not by consultants selling services.',
+          url: 'https://www.issa.int/node/25672',
+          host: 'issa.int'
+        },
+        {
+          org: 'OSHA, USA',
+          period: 'regulator estimate',
+          title: 'Business Case for Safety and Health',
+          facts: [
+            'A working safety program returns $4 to $6 for every $1 invested',
+            'Indirect costs of an injury usually run several times higher than direct payouts',
+            'The regulator names productivity and quality gains among the effects'
+          ],
+          take: 'Even the enforcement body builds its argument through plant economics rather than fines. Useful when safety sits in the budget as a cost line.',
+          url: 'https://www.osha.gov/businesscase',
+          host: 'osha.gov'
+        },
+        {
+          org: 'Severstal',
+          period: '2024',
+          title: 'Russian reporting: safety inside the quarterly release',
+          facts: [
+            'LTIFR for 12 months of 2024: 0.44, down 25% year on year',
+            'LTIFR in Q4 2024: 0.63, down 48% year on year',
+            'The rate is counted for employees and contractors together'
+          ],
+          take: 'A major Russian company publishes its injury rate next to revenue and EBITDA. That is a sign the metric is treated as managerial, not as paperwork.',
+          url: 'https://severstal.com/rus/media/archive/operatsionnye-i-finansovye-rezultaty-severstali-za-4-kv-i-12-mes-2024-goda/',
+          host: 'severstal.com'
+        }
+      ],
+
+      quizKicker: 'Self-check',
       quizHeading: 'Where is your organization?',
-      quizLead: 'Eight questions about how everyday work is actually run. Answer honestly: pick what matches reality, not what you wish were true.',
+      quizLead: 'Eight questions about how everyday work is actually run. Answer honestly: pick what matches reality, not what you wish were true. Two minutes.',
+      quizBullets: [
+        '8 questions, one per screen',
+        'Result right away, no sign-up',
+        'Answers are never sent anywhere'
+      ],
+      quizStart: 'Start the test',
       quizDisclaimer: 'This is a rough self-check. It points a direction for thinking and does not replace a proper safety culture assessment: audits, perception surveys, and expert work.',
-      quizSubmit: 'Show my result',
-      quizUnanswered: 'Please answer all questions. Remaining:',
-      quizResultTitle: 'Your reference point',
+      quizStepOf: 'Question {n} of {total}',
+      quizBack: 'Back',
+      quizNextQ: 'Next',
+      quizClose: 'Close',
+      quizCloseTitle: 'Close the test',
+      quizHint: 'Pick an option or press a number from 1 to 4',
+      quizResultLabel: 'Your reference point',
+      quizResultTitle: 'Result',
       quizShowOnCurve: 'See this stage on the curve',
+      quizRestart: 'Take it again',
+      quizProgressLabel: 'Test progress',
+
       footerCreated: 'Created with Best Practice AI',
-      footerTagline: 'Expertise × Artificial Intelligence × Results',
-      footerSources: 'Based on DuPont / dss+ materials and industry publications on the Bradley Curve.',
-      langLabel: 'Language',
-      roleLabels: ['Frontline workers', 'Line managers', 'Senior leadership']
+      footerTagline: 'Expertise × Innovation × Results',
+      footerSources: 'Based on DuPont / dss+, ISSA, and OSHA materials and public corporate reporting. The Bradley Curve model belongs to DuPont.',
+      footerRights: 'Best Practice · Ivan Salin'
     },
     stages: [
       {
@@ -368,6 +720,7 @@ const I18N = {
         short: 'Reactive',
         tagline: 'Instinct instead of a system',
         trir: 'TRIR above 4.0, and it swings wildly',
+        zone: 'Red zone',
         desc: 'Nobody manages safety. Injuries are treated as bad luck or the price of the trade. Action comes after an accident; before one, everybody hopes for the best.',
         phrases: [
           '"Accidents are just part of the job"',
@@ -420,6 +773,7 @@ const I18N = {
         short: 'Dependent',
         tagline: 'Supervision and rules',
         trir: 'TRIR between 1.0 and 2.0, the curve hits a plateau',
+        zone: 'Amber zone',
         desc: 'Safety rests on control. Rules, procedures, and discipline cut injuries, but the moment supervision weakens, people slip back into old habits. A system built on fear stops growing here.',
         phrases: [
           '"Follow the rules!"',
@@ -474,6 +828,7 @@ const I18N = {
         short: 'Independent',
         tagline: 'Personal responsibility',
         trir: 'TRIR between 0.4 and 0.8, steady decline',
+        zone: 'Blue zone',
         desc: 'People answer for themselves. They put the hard hat on because life matters, not because a fine is coming. Injuries drop noticeably, but everyone still watches out only for themselves.',
         phrases: [
           '"Look out for yourself"',
@@ -527,6 +882,7 @@ const I18N = {
         short: 'Interdependent',
         tagline: 'Shared responsibility',
         trir: 'TRIR below 0.2, steady near zero',
+        zone: 'Green zone',
         desc: 'Safety has become a shared cause and part of the company\'s character. People protect each other, and a colleague\'s remark is met with thanks. Injuries stay near zero.',
         phrases: [
           '"Safety is how we work and how we think"',
