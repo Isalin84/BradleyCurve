@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кривая Брэдли: интерактивный гид по культуре безопасности</title>
+  <meta name="description" content="Интерактивная модель зрелости культуры безопасности: четыре стадии кривой Брэдли и роли работников, линейных руководителей и высшего руководства на каждой из них.">
+  <link rel="icon" type="image/png" href="assets/bp-logo-blue.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/bp-logo-blue.png" alt="Best Practice" class="brand-logo">
+        <span class="brand-name" data-i18n="brandName">Best Practice</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Язык / Language">
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title" data-i18n="heroTitle">Кривая Брэдли</h1>
+        <p class="hero-lead" data-i18n="heroLead"></p>
+        <p class="hero-note" data-i18n="modelNote"></p>
+      </div>
+    </section>
+
+    <section class="curve-section" aria-label="Интерактивная кривая">
+      <div class="container">
+        <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="Стадии"></div>
+        <div class="curve-wrap">
+          <svg id="curveSvg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet" aria-hidden="false" role="img">
+            <defs>
+              <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="nodeGlow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="7" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- axes -->
+            <line x1="70" y1="52" x2="70" y2="392" class="axis-line"/>
+            <line x1="70" y1="392" x2="950" y2="392" class="axis-line"/>
+            <text id="axisYLabel" class="axis-label" x="70" y="30" text-anchor="start"></text>
+            <text id="axisXLabel" class="axis-label" x="950" y="418" text-anchor="end"></text>
+
+            <!-- area under curve + curve -->
+            <path id="curveArea" d="" fill="url(#areaFill)" stroke="none"/>
+            <path id="curvePath" d="M 70 90 C 230 100, 330 155, 470 238 C 600 305, 720 335, 950 358" class="curve-line"/>
+
+            <!-- nodes and labels are rendered by app.js -->
+            <g id="curveNodes"></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-section">
+      <div class="container">
+        <div class="stage-panel" id="stagePanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="container">
+        <h2 class="section-title" data-i18n="quizHeading"></h2>
+        <p class="quiz-lead" data-i18n="quizLead"></p>
+        <p class="disclaimer" data-i18n="quizDisclaimer"></p>
+        <form id="quizForm" novalidate></form>
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="quizSubmit" data-i18n="quizSubmit"></button>
+          <p class="quiz-warning" id="quizWarning" hidden></p>
+        </div>
+        <div class="quiz-result" id="quizResult" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/bp-logo-blue.png" alt="Best Practice" class="footer-logo">
+        <div>
+          <p class="footer-created"><a href="https://bestpracticeai.ru" rel="noopener" data-i18n="footerCreated"></a></p>
+          <p class="footer-tagline" data-i18n="footerTagline"></p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-links">
+          <a href="https://salinsafety.ru" rel="noopener">salinsafety.ru</a>
+          <a href="https://bestpracticeai.ru" rel="noopener">bestpracticeai.ru</a>
+        </p>
+        <p class="footer-sources" data-i18n="footerSources"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
