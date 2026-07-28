@@ -298,14 +298,6 @@
       label.setAttribute('text-anchor', 'middle');
       g.appendChild(label);
 
-      var dot = document.createElementNS(SVGNS, 'circle');
-      dot.setAttribute('cx', (xa + xb) / 2);
-      dot.setAttribute('cy', PLOT.y1 + 46);
-      dot.setAttribute('r', '3.5');
-      dot.setAttribute('fill', ZONE_COLORS[i]);
-      dot.setAttribute('fill-opacity', '0.75');
-      g.appendChild(dot);
-
       els.zones.appendChild(g);
     }
   }
@@ -521,7 +513,6 @@
       var label = g.querySelector('.zone-label');
       label.textContent = stages[i].zone;
       label.setAttribute('fill-opacity', state.zones ? 1 : 0.35);
-      g.querySelector('circle').setAttribute('fill-opacity', state.zones ? 0.75 : 0.2);
     });
   }
 
@@ -688,7 +679,7 @@
       '</div>' +
 
       '<div class="stage-body">' +
-        '<p class="kicker">' + esc(u.phrasesHeading) + '</p>' +
+        '<h3 class="block-label">' + esc(u.phrasesHeading) + '</h3>' +
         '<ul class="phrases">' + phrases + '</ul>' +
 
         '<div class="roles-head">' +
@@ -709,11 +700,11 @@
         '<div class="stage-nav">' +
           '<button type="button" class="stage-nav-btn stage-nav-btn-prev"' + (prev ? '' : ' disabled') + '>' +
             '<span class="stage-nav-dir">← ' + esc(u.prevStage) + '</span>' +
-            '<span class="stage-nav-name">' + esc(prev ? prev.name : '—') + '</span>' +
+            '<span class="stage-nav-name">' + esc(prev ? prev.name : '') + '</span>' +
           '</button>' +
           '<button type="button" class="stage-nav-btn stage-nav-btn-next"' + (next ? '' : ' disabled') + '>' +
             '<span class="stage-nav-dir">' + esc(u.nextStage) + ' →</span>' +
-            '<span class="stage-nav-name">' + esc(next ? next.name : '—') + '</span>' +
+            '<span class="stage-nav-name">' + esc(next ? next.name : '') + '</span>' +
           '</button>' +
         '</div>' +
       '</div>';

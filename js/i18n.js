@@ -21,14 +21,14 @@ const I18N = {
       /* hero */
       heroKicker: 'Модель зрелости культуры безопасности · DuPont, 1995',
       heroTitle: 'Кривая Брэдли',
-      heroLead: 'Четыре стадии зрелости культуры безопасности и то, что на каждой из них делают работники, линейные руководители и высшее руководство. Ведите курсор по кривой, открывайте стадии, проходите тест.',
+      heroLead: 'Четыре стадии зрелости: что делают люди на каждой и как перейти на следующую.',
       heroNote: 'Чем зрелее культура, тем ниже травматизм и тем выше производительность. Это подтверждают публичные кейсы компаний, а не только теория.',
-      ctaTest: 'Пройти тест зрелости',
+      ctaTest: 'Пройти тест',
       ctaCurve: 'Изучить кривую',
       scrollHint: 'Листайте',
       heroStats: [
         { prefix: '', num: 4, decimals: 0, suffix: '', label: 'стадии зрелости', note: 'от реактивной до взаимозависимой' },
-        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'травмы с потерей времени', note: 'Alcoa, 1987–2000' },
+        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'травмы с потерей трудоспособности', note: 'Alcoa, 1987-2000' },
         { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'производительность на сотрудника', note: 'Alcoa, тот же период' },
         { prefix: '', num: 2.2, decimals: 1, suffix: ' €', label: 'отдачи на 1 € профилактики', note: 'исследование ISSA и DGUV' }
       ],
@@ -46,7 +46,7 @@ const I18N = {
       toggleZones: 'Зоны стадий',
       tourPlay: 'Проиграть путь',
       tourStop: 'Остановить',
-      scrubHint: 'Ведите курсор по графику',
+      scrubHint: 'Ведите курсор по графику, чтобы увидеть срез',
       scrubHintTouch: 'Коснитесь графика, чтобы выбрать стадию',
       readoutInjury: 'Травматизм',
       readoutProd: 'Производительность',
@@ -74,9 +74,9 @@ const I18N = {
       effectHeading: 'Растёт не только безопасность',
       effectLead: 'Кривая Брэдли обычно показывает один график: травматизм. На практике вместе с ним меняется вся операционная картина. Ниже цифры из публичных кейсов и исследований, ссылки на источники в разделе «Кейсы».',
       effectMetrics: [
-        { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'производительность на сотрудника', src: 'Alcoa, 1987–2000' },
+        { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'производительность на сотрудника', src: 'Alcoa, 1987-2000' },
         { prefix: '×', num: 9, decimals: 0, suffix: '', label: 'рост капитализации компании', src: 'Alcoa: 3 → 27,5 млрд $' },
-        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'частота травм с потерей времени', src: 'Alcoa: 1,86 → 0,23' },
+        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'частота травм с потерей трудоспособности', src: 'Alcoa: 1,86 → 0,23' },
         { prefix: '', num: 2.2, decimals: 1, suffix: ' €', label: 'отдачи на каждый 1 € профилактики', src: 'ISSA и DGUV, 15 стран' }
       ],
       effectMechHeading: 'Почему вместе с безопасностью растёт эффективность',
@@ -113,7 +113,7 @@ const I18N = {
       cases: [
         {
           org: 'Alcoa',
-          period: '1987–2000',
+          period: '1987-2000',
           title: 'Безопасность как единственный приоритет первого дня',
           facts: [
             'Частота травм с потерей рабочего времени: 1,86 → 0,23, то есть минус 89%',
@@ -156,7 +156,7 @@ const I18N = {
           period: 'оценка регулятора',
           title: 'Business Case for Safety and Health',
           facts: [
-            'Отдача от работающей программы безопасности: 4–6 $ на каждый вложенный 1 $',
+            'Отдача от работающей программы безопасности: 4-6 $ на каждый вложенный 1 $',
             'Косвенные потери от травмы обычно кратно выше прямых выплат',
             'Регулятор отдельно называет рост производительности и качества среди эффектов'
           ],
@@ -188,7 +188,7 @@ const I18N = {
         'Результат сразу, без регистрации',
         'Ответы никуда не отправляются'
       ],
-      quizStart: 'Начать тест',
+      quizStart: 'Пройти тест',
       quizDisclaimer: 'Тест ориентировочный. Он показывает направление для размышлений и не заменяет полноценную оценку культуры безопасности: аудит, опросы восприятия и работу с экспертами.',
       quizStepOf: 'Вопрос {n} из {total}',
       quizBack: 'Назад',
@@ -533,14 +533,14 @@ const I18N = {
 
       heroKicker: 'Safety culture maturity model · DuPont, 1995',
       heroTitle: 'The Bradley Curve',
-      heroLead: 'Four stages of safety culture maturity, and what frontline workers, line managers, and senior leaders do at each one. Move the cursor along the curve, open a stage, take the test.',
+      heroLead: 'Four stages of maturity: what people do at each one, and how to reach the next.',
       heroNote: 'The more mature the culture, the lower the injury rate and the higher the productivity. Public company cases back this up, not only theory.',
-      ctaTest: 'Take the maturity test',
+      ctaTest: 'Take the test',
       ctaCurve: 'Explore the curve',
       scrollHint: 'Scroll',
       heroStats: [
         { prefix: '', num: 4, decimals: 0, suffix: '', label: 'maturity stages', note: 'reactive to interdependent' },
-        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'lost-workday injuries', note: 'Alcoa, 1987–2000' },
+        { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'lost-workday injuries', note: 'Alcoa, 1987-2000' },
         { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'productivity per employee', note: 'Alcoa, same period' },
         { prefix: '', num: 2.2, decimals: 1, suffix: ' €', label: 'returned per €1 of prevention', note: 'ISSA and DGUV study' }
       ],
@@ -583,7 +583,7 @@ const I18N = {
       effectHeading: 'Safety is not the only thing that grows',
       effectLead: 'The Bradley Curve usually shows one line: injuries. In practice the whole operating picture moves with it. The figures below come from public cases and research; sources are in the Cases section.',
       effectMetrics: [
-        { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'productivity per employee', src: 'Alcoa, 1987–2000' },
+        { prefix: '+', num: 45, decimals: 0, suffix: '%', label: 'productivity per employee', src: 'Alcoa, 1987-2000' },
         { prefix: '×', num: 9, decimals: 0, suffix: '', label: 'growth in market value', src: 'Alcoa: $3bn → $27.5bn' },
         { prefix: '−', num: 89, decimals: 0, suffix: '%', label: 'lost-workday injury rate', src: 'Alcoa: 1.86 → 0.23' },
         { prefix: '', num: 2.2, decimals: 1, suffix: ' €', label: 'returned per €1 of prevention', src: 'ISSA and DGUV, 15 countries' }
@@ -621,7 +621,7 @@ const I18N = {
       cases: [
         {
           org: 'Alcoa',
-          period: '1987–2000',
+          period: '1987-2000',
           title: 'Safety as the only priority of day one',
           facts: [
             'Lost-workday injury rate: 1.86 → 0.23, a drop of 89%',
@@ -695,7 +695,7 @@ const I18N = {
         'Result right away, no sign-up',
         'Answers are never sent anywhere'
       ],
-      quizStart: 'Start the test',
+      quizStart: 'Take the test',
       quizDisclaimer: 'This is a rough self-check. It points a direction for thinking and does not replace a proper safety culture assessment: audits, perception surveys, and expert work.',
       quizStepOf: 'Question {n} of {total}',
       quizBack: 'Back',
