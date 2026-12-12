@@ -26,26 +26,6 @@
 
   /* ---------------------------------------------------------------- icons */
 
-  var ICONS = {
-    helmet: 'M4 16h16M6 16a6 6 0 0 1 12 0M10 10.6V5.6M14 10.6V5.6M9 5.6h6M3.6 16v1.8h16.8V16',
-    people: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3.6 20v-1.6c0-2.4 2.4-3.8 5.4-3.8s5.4 1.4 5.4 3.8V20M16.2 5.4a3 3 0 0 1 0 6M17.4 14.9c1.8.5 3 1.7 3 3.5V20',
-    target: 'M12 3.6a8.4 8.4 0 1 0 0 16.8 8.4 8.4 0 0 0 0-16.8M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6M12 11.4v1.2',
-    gear: 'M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6M12 3.4v2.2M12 18.4v2.2M20.6 12h-2.2M5.6 12H3.4M18.1 5.9l-1.6 1.6M7.5 16.5l-1.6 1.6M18.1 18.1l-1.6-1.6M7.5 7.5L5.9 5.9',
-    eye: 'M2.6 12S6 6.4 12 6.4 21.4 12 21.4 12 18 17.6 12 17.6 2.6 12 2.6 12zM12 9.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8',
-    check: 'M4.6 12.6l4.6 4.6L19.4 7',
-    chart: 'M4 20h16M6.4 20V12M11 20V6.6M15.6 20v-5.4M20 20v-9'
-  };
-
-  var MECH_ICONS = ['gear', 'eye', 'people', 'check'];
-  var ROLE_ICONS = ['helmet', 'people', 'target'];
-
-  function icon(name, size) {
-    var s = size || 24;
-    return '<svg class="ico" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" ' +
-      'stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">' +
-      '<path d="' + ICONS[name] + '"/></svg>';
-  }
-
   /* ---------------------------------------------------------------- state */
 
   var state = {
@@ -189,55 +169,10 @@
     els.toggleZones.setAttribute('aria-pressed', String(state.zones));
     els.tourLabel.textContent = state.touring ? u.tourStop : u.tourPlay;
 
-    if (noHover) els.scrubHint.textContent = u.scrubHintTouch;
+    els.scrubHint.textContent = (noHover||innerWidth<=740)?u.scrubHintTouch:u.scrubHint;
   }
 
   /* ---------------------------------------------------------------- stat tiles */
-
-  function statTile(item) {
-    return '<div class="stat" data-num="' + item.num + '" data-dec="' + item.decimals + '">' +
-      '<p class="stat-value"><span class="stat-prefix">' + esc(item.prefix) + '</span>' +
-      '<span class="stat-num">' + fmtNumber(item.num, item.decimals) + '</span>' +
-      '<span class="stat-suffix">' + esc(item.suffix) + '</span></p>' +
-      '<p class="stat-label">' + esc(item.label) + '</p>' +
-      '<p class="stat-note">' + esc(item.note || item.src || '') + '</p>' +
-      '</div>';
-  }
-
-  function renderStats() {
-    els.heroStats.innerHTML = ui().heroStats.map(statTile).join('');
-    els.effectMetrics.innerHTML = ui().effectMetrics.map(statTile).join('');
-    countUpAll();
-  }
-
-  function countUpAll() {
-    document.querySelectorAll('.stat').forEach(function (tile) {
-      if (tile.dataset.counted === '1') return;
-      var rect = tile.getBoundingClientRect();
-      if (rect.top > window.innerHeight || rect.bottom < 0) return;
-      tile.dataset.counted = '1';
-      countUp(tile);
-    });
-  }
-
-  function countUp(tile) {
-    var target = parseFloat(tile.dataset.num);
-    var dec = parseInt(tile.dataset.dec, 10) || 0;
-    var out = tile.querySelector('.stat-num');
-    if (!out) return;
-    if (reduceMotion) { out.textContent = fmtNumber(target, dec); return; }
-
-    var start = performance.now();
-    var dur = 1100;
-    function frame(now) {
-      var k = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - k, 4);
-      out.textContent = fmtNumber(target * eased, dec);
-      if (k < 1) requestAnimationFrame(frame);
-      else out.textContent = fmtNumber(target, dec);
-    }
-    requestAnimationFrame(frame);
-  }
 
   /* ---------------------------------------------------------------- curve */
 
@@ -345,7 +280,7 @@
 
     text(PLOT.x0 - 6, 34, 'axis-label', 'start', u.axisY);
     text(PLOT.x0 - 6, 54, 'axis-hint', 'start', 'TRIR / LTIFR');
-    text(PLOT.x1, 34, 'axis-label axis-label-gold', 'end', u.axisY2);
+    if (state.prod) text(PLOT.x1,34,'axis-label axis-label-gold','end',u.axisY2);
     text(PLOT.x1, PLOT.y1 + 74, 'axis-label', 'end', u.axisX);
   }
 
@@ -417,7 +352,7 @@
          The rotation lives on a wrapper <g>: a CSS transform on the path itself
          would override its translate/scale attribute. */
       if (window.BP_SHAPES && BP_SHAPES.GEAR_RING) {
-        var size = active ? 48 : 38;
+        var size = active ? 56 : 46;
         var scale = size / GEAR_VB;
         var holder = document.createElementNS(SVGNS, 'g');
         holder.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
@@ -439,7 +374,7 @@
       var inner = document.createElementNS(SVGNS, 'circle');
       inner.setAttribute('class', 'node-inner');
       inner.setAttribute('cx', x); inner.setAttribute('cy', y);
-      inner.setAttribute('r', active ? '14' : '11');
+      inner.setAttribute('r', active ? '17' : '14');
       inner.setAttribute('fill', active ? '#0B1D3A' : '#FFFFFF');
       g.appendChild(inner);
 
@@ -461,7 +396,7 @@
       var label = document.createElementNS(SVGNS, 'text');
       label.setAttribute('class', 'node-label');
       label.setAttribute('x', lx);
-      label.setAttribute('y', y - 42);
+      label.setAttribute('y', y - 39);
       label.setAttribute('text-anchor', anchor);
       label.textContent = stages[i].short;
       g.appendChild(label);
@@ -558,7 +493,8 @@
           '<div class="readout-bar readout-bar-gold"><i style="width:' + prodVal + '%"></i></div>'
         : '');
     els.readout.hidden = false;
-    els.readout.style.left = (x * state.scale) + 'px';
+    var half=els.readout.offsetWidth/2;
+    els.readout.style.left = Math.max(half,Math.min(x*state.scale,rect.width-half))+'px';
     els.readout.style.top = (Math.min(inj.y, prod.y) * state.scale) + 'px';
   }
 
@@ -577,41 +513,120 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'stage-tab' + (i === state.stage ? ' is-active' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', String(i === state.stage));
+
+      btn.setAttribute('aria-pressed', String(i === state.stage));
       btn.innerHTML = '<span class="stage-tab-num">' + (i + 1) + '</span><span>' + esc(s.short) + '</span>';
-      btn.addEventListener('click', function () { selectStage(i, true); });
+      btn.addEventListener('click', function () { stopTour();selectStage(i,true);els.stageTabs.children[i].focus({preventScroll:true}); });
       btn.addEventListener('mouseenter', function () { sound('hover'); });
       els.stageTabs.appendChild(btn);
     });
   }
 
-  function renderSide() {
-    var s = t().stages[state.stage];
-    var u = ui();
-    els.curveSide.innerHTML =
-      '<div>' +
-        '<span class="side-zone"><span class="side-zone-dot" style="background:' + ZONE_COLORS[state.stage] + '"></span>' +
-        esc(s.zone) + '</span>' +
-        '<p class="side-num">' + esc(u.stageOf) + ' ' + (state.stage + 1) + ' / 4</p>' +
-        '<h3 class="side-name">' + esc(s.name) + '</h3>' +
-        '<p class="side-tagline">' + esc(s.tagline) + '</p>' +
-        '<p class="side-desc">' + esc(s.desc) + '</p>' +
-      '</div>' +
-      '<button type="button" class="side-link" id="sideJump">' + esc(u.sideOpen) + '</button>' +
-      '<div class="side-trir">' +
-        '<span class="side-trir-value">' + esc(s.trir) + '</span>' +
-        '<span class="side-trir-note">' + esc(u.trirNote) + '</span>' +
-      '</div>';
-
-    var jump = document.getElementById('sideJump');
-    if (jump) {
-      jump.addEventListener('click', function () {
-        sound('tick');
-        document.getElementById('stages').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-      });
-    }
+const visual = {
+  ru:{
+    stageMenu:'Выбор стадии', roles:'Что делают люди на смене', phrases:'Что слышно в цехе',
+    todo:'Отметьте, что у вас уже получается', count:'Выполнено', hint:'Обсудите на планёрке',
+    questions:['Когда в последний раз кто-то сообщил о риске до того, как случилась травма?','Что изменится на участке, если мастер сегодня не придёт на обход?','Кто из нас предупредит коллегу, если заметит, что тот рискует?','Как соседняя смена узнаёт, что мы изменили порядок работы?'],
+    jump:'Разобрать действия', full:'Показать пример на складе', cases:'Открыть источник',
+    labels:['Компания','Модель','Исследование','Регулятор','Отчётность'],
+    keys:['−89%','4 стадии','2,20 €','2 $ и более','−25%'],
+    units:['частота травм с потерей рабочего времени','зрелости культуры безопасности','средняя оценка выгоды на 1 € затрат','отдачи на 1 $ по оценке части опрошенных','изменение LTIFR за год'],
+    tag:'Выбрать пример', readings:'Подробнее', check:'Вопрос для команды',
+    prompts:['О какой неполадке вы узнали только после остановки линии?','Что стало с последним сообщением о риске? Кто рассказал об этом автору?','К кому обратится новичок, если засомневается, что делать дальше?','Где чаще всего скапливается груз в конце смены?'],
+    sources:'Данные и выводы', score:'Результат теста'
+  },
+  en:{
+    stageMenu:'Select a stage', roles:'How people work on shift',phrases:'What people say',
+    todo:'Mark what your team already does', count:'Complete',hint:'Ask your team',
+    questions:['When did someone last flag a hazard before anyone got hurt?','What changes if the supervisor misses today’s walkaround?','Who would speak up if a colleague took a risk?','How does the next shift hear about changes to the job?'],
+    jump:'Explore actions',full:'See the warehouse example',cases:'View source',
+    labels:['Company','Model','Study','Regulator','Report'],
+    keys:['−89%','4 stages','€2.20','$2 or more','−25%'],
+    units:['lost workday rate','of safety culture maturity','estimated benefit per euro invested','per dollar, according to surveyed CFOs','year-on-year change in LTIFR'],
+    tag:'Choose a case',readings:'Read more',check:'Ask the team',
+    prompts:['What problem did you only learn about once the line stopped?','What happened to the last report? Who let the person know?','Who can a new hire ask when in doubt?','Where do deliveries pile up at the end of a shift?'],
+    sources:'Findings',score:'Quiz result'
   }
+};
+const art=['beacon','inspection','shield','crew'];
+const roleArt=['helmet','radio','plant'];
+const topics=['clock','dialog','radio','tools'];
+const ICON_URLS={"notes": "icons/notes.svg", "tools": "icons/tools.svg", "beacon": "icons/beacon.svg", "crew": "icons/crew.svg", "shield": "icons/shield.svg", "radio": "icons/radio.svg", "book": "icons/book.svg", "plant": "icons/plant.svg", "inspection": "icons/inspection.svg", "gauge": "icons/gauge.svg", "helmet": "icons/helmet.svg", "clock": "icons/clock.svg", "dialog": "icons/dialog.svg"};
+const symbols=['beacon','inspection','shield','crew','helmet','radio','plant','book','clock','dialog','tools','notes','gauge'];
+const src=Object.fromEntries(symbols.map(k=>[k,ICON_URLS[k]]));
+function badge(k){return '<img class="engraved" src="'+src[k]+'" alt="" aria-hidden="true">'}
+const say=()=>visual[state.lang];
+let caseIndex=0;
+const marked=[new Set(),new Set(),new Set(),new Set()];
+const expanded=new Set();
+function renderSide(){
+  const s=t().stages[state.stage], v=say();
+  els.curveSide.innerHTML='<div class="summaryMark">'+badge(art[state.stage])+'<div><div class="side-num">'+ui().stageOf+' '+(state.stage+1)+' / 4</div><h3 class="side-name">'+esc(s.name)+'</h3></div></div>'+
+  '<p class="side-desc">'+esc(s.desc)+'</p><div class="discuss"><strong>'+v.hint+'</strong><p>'+v.questions[state.stage]+'</p></div>'+
+  '<a href="#stages" class="side-link">'+v.jump+'</a>';
+}
+function renderStagePanel(){
+ const i=state.stage, s=t().stages[i], u=ui(), v=say();
+ const stages=t().stages.map((a,n)=>'<button type="button" class="station" aria-pressed="'+(i===n)+'" data-pick="'+n+'">'+badge(art[n])+'<span><b>'+a.name+'</b><small>'+copy[state.lang].short[n]+'</small></span></button>').join('');
+ const roles=u.roleLabels.map((a,n)=>'<button type="button" class="role-tab" data-role="'+n+'" aria-pressed="'+(state.role===n)+'">'+badge(roleArt[n])+'<span>'+a+'</span></button>').join('');
+ const items=s.transition.map((a,n)=>'<label><input type="checkbox" '+(marked[i].has(n)?'checked':'')+'><span>'+esc(a)+'</span></label>').join('');
+ els.stagePanel.innerHTML=
+ '<div class="workhead"><h2 class="sec-title">'+v.roles+'</h2><a href="#heroTitle">'+v.full+' ↑</a></div>'+
+ '<div class="workbench"><div class="station-list" role="group" aria-label="'+v.stageMenu+'">'+stages+'</div>'+
+ '<div class="practice"><div class="role-tabs" role="group" aria-label="'+v.roles+'">'+roles+'</div><div class="role-panel" id="rolePanel"></div>'+
+ '<div class="voices"><strong>'+v.phrases+'</strong>'+s.phrases.map(a=>'<q>'+esc(a.replace(/[«»“”]/g,''))+'</q>').join('')+'</div></div></div>'+
+ '<div class="plan"><div class="plan-head"><h3>'+esc(t().transitionSubs[i])+'</h3><span>'+v.todo+'</span><div class="completion"><progress max="'+s.transition.length+'" value="0" aria-label="'+v.count+'"></progress><output></output></div></div><div class="tasks">'+items+'</div></div>';
+ renderRolePanel();
+ const panel=els.stagePanel;
+ panel.querySelectorAll('.station').forEach((btn,n)=>btn.onclick=()=>{
+   stopTour();selectStage(n,true);panel.querySelectorAll('.station')[n].focus({preventScroll:true});
+ });
+ panel.querySelectorAll('.role-tab').forEach((btn,n)=>btn.onclick=()=>{
+   state.role=n;panel.querySelectorAll('.role-tab').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   sound('tick');renderRolePanel();
+ });
+ function report(){
+   panel.querySelector('progress').value=marked[i].size;
+   panel.querySelector('output').textContent=marked[i].size+' / '+s.transition.length;
+ }
+ panel.querySelectorAll('.tasks input').forEach((box,n)=>box.onchange=()=>{
+   if(box.checked)marked[i].add(n);else marked[i].delete(n);
+   sound(marked[i].size===s.transition.length?'success':'tick');report();
+ });
+ report();
+}
+function renderRolePanel(){
+ const r=t().stages[state.stage].roles[state.role];
+ el('rolePanel').innerHTML='<div class="role-block"><h3>'+ui().nowLabel+'</h3>'+markerList(r.now,false)+'</div><div class="role-block role-block-next"><h3>'+ui().nextLabel+'</h3>'+markerList(r.next,true)+'</div>';
+}
+function renderMech(){
+ els.mechGrid.innerHTML=ui().effectMech.map((a,i)=>'<details class="topic" '+(expanded.has(i)?'open':'')+'><summary>'+badge(topics[i])+'<span><b>'+esc(a.t)+'</b><span>'+esc(a.d)+'</span></span><i aria-hidden="true"></i></summary><p><b>'+say().check+'</b>'+say().prompts[i]+'</p></details>').join('');
+ els.mechGrid.querySelectorAll('details').forEach((d,i)=>d.ontoggle=()=>{
+   if(!d.isConnected)return;if(d.open)expanded.add(i);else expanded.delete(i);
+ });
+}
+function renderCases(){
+ const u=ui(),v=say();
+ els.casesGrid.innerHTML='<div class="library" role="group" aria-label="'+v.tag+'">'+u.cases.map((c,i)=>'<button aria-pressed="'+(i===caseIndex)+'" type="button"><span>'+esc(c.org)+'</span><small>'+v.labels[i]+'</small></button>').join('')+'</div><article id="evidence" aria-live="polite"></article>';
+ els.casesGrid.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{showCase(i);sound('tick')});
+ showCase(caseIndex);
+}
+function showCase(i){
+ caseIndex=i;
+ const c=ui().cases[i],v=say();
+ els.casesGrid.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+ el('evidence').innerHTML='<div class="case-measure">'+badge(['plant','gauge','notes','inspection','helmet'][i])+'<p>'+esc(c.org)+' · '+esc(c.period)+'</p><strong>'+v.keys[i]+'</strong><span>'+v.units[i]+'</span></div>'+
+ '<div class="case-data"><h3>'+esc(c.title)+'</h3>'+markerList(c.facts,false)+'<p>'+esc(c.take)+'</p><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+v.cases+' · '+esc(c.host)+' ↗</a></div>';
+}
+function renderStats(){
+ const u=ui();
+ els.effectMetrics.innerHTML=u.effectMetrics.map((a,i)=>'<button type="button" class="measure" aria-label="'+esc(a.label)+' · '+say().readings+'"><b>'+a.value+'</b><span>'+a.label+'</span><small>'+a.src+' ↗</small></button>').join('');
+ els.effectMetrics.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   showCase(u.effectMetrics[i].target);
+   el('cases').scrollIntoView();els.casesGrid.querySelectorAll('button')[caseIndex].focus({preventScroll:true});
+ });
+}
+
 
   function updateRule() {
     var pct = ZONE_BOUNDS[state.stage] + (ZONE_BOUNDS[state.stage + 1] - ZONE_BOUNDS[state.stage]) / 2;
@@ -638,157 +653,16 @@
       items.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul>';
   }
 
-  function renderStagePanel() {
-    var u = ui();
-    var s = t().stages[state.stage];
-    var stages = t().stages;
-    var isLast = state.stage === stages.length - 1;
-
-    var phrases = s.phrases.map(function (p) {
-      return '<li class="phrase"><span class="phrase-mark" aria-hidden="true">“</span>' + esc(p) + '</li>';
-    }).join('');
-
-    var roleTabs = u.roleLabels.map(function (label, i) {
-      return '<button type="button" class="role-tab" role="tab" data-role="' + i + '" ' +
-        'aria-selected="' + (i === state.role) + '">' + icon(ROLE_ICONS[i], 18) +
-        '<span>' + esc(label) + '</span>' +
-        '<span class="role-tab-short">' + esc(label.split(' ')[0]) + '</span></button>';
-    }).join('');
-
-    var transition = s.transition.map(function (item, i) {
-      return '<div class="transition-item"><span class="circle-num">' + (i + 1) + '</span><p>' + esc(item) + '</p></div>';
-    }).join('');
-
-    var prev = state.stage > 0 ? stages[state.stage - 1] : null;
-    var next = state.stage < 3 ? stages[state.stage + 1] : null;
-
-    els.stagePanel.innerHTML =
-      '<div class="stage-head">' +
-        '<div>' +
-          '<div class="stage-badge">' +
-            '<span class="gear-numeral"><img src="assets/elements/gear-ring_solid_gold.svg" alt="" aria-hidden="true">' +
-            '<span>' + (state.stage + 1) + '</span></span>' +
-            '<span class="stage-badge-text">' + esc(u.stageOf) + ' ' + (state.stage + 1) + ' / 4' +
-              '<span class="stage-badge-zone">' + esc(s.zone) + '</span>' +
-            '</span>' +
-          '</div>' +
-          '<h2 class="stage-title">' + esc(s.name) + '</h2>' +
-          '<p class="stage-tagline">' + esc(s.tagline) + '</p>' +
-        '</div>' +
-        '<p class="stage-desc">' + esc(s.desc) + '</p>' +
-      '</div>' +
-
-      '<div class="stage-body">' +
-        '<h3 class="block-label">' + esc(u.phrasesHeading) + '</h3>' +
-        '<ul class="phrases">' + phrases + '</ul>' +
-
-        '<div class="roles-head">' +
-          '<h3 class="sub-title">' + esc(u.rolesHeading) + '</h3>' +
-          '<div class="role-tabs" role="tablist" aria-label="' + esc(u.rolesHeading) + '">' + roleTabs + '</div>' +
-        '</div>' +
-        '<div class="role-panel" id="rolePanel"></div>' +
-
-        '<div class="transition-block">' +
-          '<div class="transition-head">' +
-            '<p class="transition-sub">' + esc(t().transitionSubs[state.stage]) + '</p>' +
-            '<h3 class="sub-title sub-title-light">' +
-              esc(isLast ? u.transitionHeadingHold : u.transitionHeadingNext) + '</h3>' +
-          '</div>' +
-          '<div class="transition-list">' + transition + '</div>' +
-        '</div>' +
-
-        '<div class="stage-nav">' +
-          '<button type="button" class="stage-nav-btn stage-nav-btn-prev"' + (prev ? '' : ' disabled') + '>' +
-            '<span class="stage-nav-dir">← ' + esc(u.prevStage) + '</span>' +
-            '<span class="stage-nav-name">' + esc(prev ? prev.name : '') + '</span>' +
-          '</button>' +
-          '<button type="button" class="stage-nav-btn stage-nav-btn-next"' + (next ? '' : ' disabled') + '>' +
-            '<span class="stage-nav-dir">' + esc(u.nextStage) + ' →</span>' +
-            '<span class="stage-nav-name">' + esc(next ? next.name : '') + '</span>' +
-          '</button>' +
-        '</div>' +
-      '</div>';
-
-    renderRolePanel();
-
-    els.stagePanel.querySelectorAll('.role-tab').forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        state.role = parseInt(tab.dataset.role, 10);
-        els.stagePanel.querySelectorAll('.role-tab').forEach(function (other) {
-          other.setAttribute('aria-selected', String(other === tab));
-        });
-        sound('tick');
-        renderRolePanel();
-      });
-      tab.addEventListener('mouseenter', function () { sound('hover'); });
-    });
-
-    var prevBtn = els.stagePanel.querySelector('.stage-nav-btn-prev');
-    var nextBtn = els.stagePanel.querySelector('.stage-nav-btn-next');
-    if (prev) prevBtn.addEventListener('click', function () { selectStage(state.stage - 1, true); });
-    if (next) nextBtn.addEventListener('click', function () { selectStage(state.stage + 1, true); });
-  }
-
-  function renderRolePanel() {
-    var u = ui();
-    var role = t().stages[state.stage].roles[state.role];
-    var panel = document.getElementById('rolePanel');
-    if (!panel) return;
-    panel.innerHTML =
-      '<div class="role-block">' +
-        '<p class="role-block-label">' + esc(u.nowLabel) + '</p>' +
-        markerList(role.now, false) +
-      '</div>' +
-      '<div class="role-block role-block-next">' +
-        '<p class="role-block-label">' + esc(u.nextLabel) + '</p>' +
-        markerList(role.next, true) +
-      '</div>';
-  }
-
-  /* ---------------------------------------------------------------- effect + cases */
-
-  function renderMech() {
-    els.mechGrid.innerHTML = ui().effectMech.map(function (item, i) {
-      return '<article class="mech-card reveal">' +
-        '<div class="mech-ico">' + icon(MECH_ICONS[i], 34) + '</div>' +
-        '<h4 class="mech-title">' + esc(item.t) + '</h4>' +
-        '<p class="mech-text">' + esc(item.d) + '</p>' +
-        '</article>';
-    }).join('');
-  }
-
-  function renderCases() {
-    var u = ui();
-    els.casesGrid.innerHTML = u.cases.map(function (c) {
-      return '<article class="case-card reveal">' +
-        '<div class="case-top">' +
-          '<h3 class="case-org">' + esc(c.org) + '</h3>' +
-          '<span class="case-period">' + esc(c.period) + '</span>' +
-        '</div>' +
-        '<p class="case-title">' + esc(c.title) + '</p>' +
-        '<p class="case-facts-label">' + esc(u.casesFactsLabel) + '</p>' +
-        '<ul class="case-facts">' + c.facts.map(function (f) {
-          return '<li>' + esc(f) + '</li>';
-        }).join('') + '</ul>' +
-        '<p class="case-take-label">' + esc(u.casesTakeLabel) + '</p>' +
-        '<p class="case-take">' + esc(c.take) + '</p>' +
-        '<a class="case-link" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' +
-          esc(u.casesLink) + ' <span>' + esc(c.host) + '</span></a>' +
-        '</article>';
-    }).join('');
-    observeReveals();
-  }
-
   /* ---------------------------------------------------------------- stage select */
 
   function selectStage(i, withSound) {
     if (i === state.stage) return;
     state.stage = i;
-    state.role = 0;
     if (withSound) sound('stage');
     renderTabs();
     renderNodes();
     renderSide();
+    renderStory();
     renderStagePanel();
     updateRule();
   }
@@ -808,7 +682,7 @@
       step++;
       if (step > 3) { stopTour(); sound('success'); return; }
       selectStage(step, true);
-    }, 2200);
+    }, 5400);
   }
 
   function stopTour() {
@@ -822,6 +696,7 @@
   /* ---------------------------------------------------------------- quiz modal */
 
   function openQuiz() {
+    stopTour();
     state.lastFocus = document.activeElement;
     state.quizIdx = 0;
     if (state.quizResult === null) state.answers = [];
@@ -995,7 +870,7 @@
     var s = t().stages[idx];
 
     els.modalStep.textContent = u.quizResultTitle;
-    els.modalTitle.textContent = u.quizHeading;
+    els.modalTitle.textContent = say().score;
     renderProgress();
 
     var steps = '';
@@ -1003,15 +878,14 @@
     for (var i = 0; i < 4; i++) {
       steps += '<span class="q-result-step' + (i <= idx ? ' is-on' : '') +
         '" style="animation-delay:' + (i * 0.09) + 's"></span>';
-      labels += '<span class="' + (i === idx ? 'is-on' : '') + '">' + esc(t().stages[i].short) + '</span>';
+      labels += '<span class="' + (i === idx ? 'is-on' : '') + '">' + esc(copy[state.lang].short[i]) + '</span>';
     }
 
     els.modalBody.innerHTML =
       '<div class="q-result">' +
-        '<p class="q-result-label">' + esc(u.quizResultLabel) + '</p>' +
+        '<p class="q-result-label">' + esc(u.stageOf)+' '+(idx+1)+' / 4' + '</p>' +
         '<div class="q-result-badge">' +
-          '<span class="gear-numeral"><img src="assets/elements/gear-ring_solid_gold.svg" alt="" aria-hidden="true">' +
-          '<span>' + (idx + 1) + '</span></span>' +
+          badge(art[idx]) +
           '<span class="q-result-stage">' + esc(s.name) + '</span>' +
         '</div>' +
         '<p class="q-result-zone"><span class="side-zone-dot" style="background:' + ZONE_COLORS[idx] + '"></span>' +
@@ -1096,7 +970,7 @@
     var max = doc.scrollHeight - window.innerHeight;
     els.scrollProgress.style.width = max > 0 ? ((y / max) * 100) + '%' : '0%';
 
-    countUpAll();
+
   }
 
   function observeReveals() {
@@ -1121,7 +995,7 @@
   /* ---------------------------------------------------------------- language */
 
   function setLang(lang) {
-    state.lang = lang;
+    stopTour();state.lang = lang;
     try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* private mode */ }
 
     renderStatic();
@@ -1130,6 +1004,7 @@
     renderTabs();
     renderNodes();
     renderSide();
+    renderStory();
     renderStagePanel();
     renderMech();
     renderCases();
@@ -1151,7 +1026,7 @@
   function cacheEls() {
     [
       'hdr', 'nav', 'burger', 'soundBtn', 'scrollProgress',
-      'heroStats', 'stageTabs', 'curveSvg', 'curvePath', 'curveArea',
+      'stageTabs', 'curveSvg', 'curvePath', 'curveArea',
       'prodPath', 'prodArea', 'curveNodes', 'zones', 'gridLines', 'axes',
       'scrubLayer', 'hitArea', 'readout', 'scrubHint', 'curveSide',
       'ruleTicks', 'ruleThumb', 'stagePanel', 'effectMetrics', 'mechGrid',
@@ -1190,7 +1065,7 @@
     });
     els.hitArea.addEventListener('pointerleave', hideScrub);
     els.hitArea.addEventListener('pointerdown', function (ev) {
-      updateScale();
+      stopTour();updateScale();
       var rect = els.curveSvg.getBoundingClientRect();
       var x = (ev.clientX - rect.left) / state.scale;
       var tt = (x - PLOT.x0) / (PLOT.x1 - PLOT.x0);
@@ -1199,7 +1074,7 @@
     });
 
     els.toggleProd.addEventListener('click', function () {
-      state.prod = !state.prod;
+      state.prod = !state.prod;buildAxes();hideScrub();
       els.toggleProd.setAttribute('aria-pressed', String(state.prod));
       els.prodPath.classList.toggle('is-hidden', !state.prod);
       els.prodArea.classList.toggle('is-hidden', !state.prod);
@@ -1216,6 +1091,7 @@
     els.tourBtn.addEventListener('click', toggleTour);
 
     window.addEventListener('resize', function () {
+      els.scrubHint.textContent = (noHover||innerWidth<=740)?ui().scrubHintTouch:ui().scrubHint;
       updateScale();
       hideScrub();
     }, { passive: true });
@@ -1231,10 +1107,231 @@
     });
   }
 
+// Axonometric cutaway. Units are projected into a single, scalable SVG.
+function depot() {
+  const pt=(x,y,z=0)=>[306+x-y, 155+(x+y)*.45-z];
+  const navy='#0B1D3A', white='#FAF9F6', gold='#D4AF37', dark='#071427';
+  const blue=['#6284a6','#27496b','#152f53'], steel=['#b9ccda','#6383a1','#34526e'],
+        yellow=['#ffe08a',gold,'#a47922'], cream=['#faf9f6','#dce3e6','#9aabbf'],
+        tan=['#f1dfbf','#d9be92','#b09369'], charcoal=['#486988','#203d5d','#0d2543'];
+  let s='';
+  const group=c=>s+='<g class="'+c+'">', end=()=>s+='</g>';
+  function plane(c,...a){s+='<polygon points="'+a.map(p=>pt(...p).join(',')).join(' ')+'" fill="'+c+'"/>'}
+  function line(a,b,c,w=1,dash=''){
+    s+='<polyline points="'+pt(...a).join(',')+' '+pt(...b).join(',')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+  }
+  function flat(x,y,w,d,c,z=0){plane(c,[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z])}
+  function box(x,y,z,w,d,h,[t,r,l]){
+    let X=x+w,Y=y+d,Z=z+h;
+    plane(l,[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]);
+    plane(r,[X,y,z],[X,Y,z],[X,Y,Z],[X,y,Z]);
+    flat(x,y,w,d,t,Z);
+  }
+  function sign(x,y,z,c,size,txt){
+    s+='<text fill="'+c+'" font-family="Montserrat,sans-serif" font-weight="700" font-size="'+size+'" transform="matrix(1 .45 0 1 '+pt(x,y,z).join(' ')+')">'+txt+'</text>';
+  }
+  function parcel(x,y,z,w,d,h,pal){
+    box(x,y,z,w,d,h,pal);
+    flat(x+w*.42,y,w*.15,d,'#ffffff70',z+h+.1);
+    line([x+w*.49,y+d,z+h],[x+w*.49,y+d,z+h*.66],'#ffffff75',w*.15);
+    plane(white,[x+w,y+3,z+h-4],[x+w,y+d*.46,z+h-4],[x+w,y+d*.46,z+h*.5],[x+w,y+3,z+h*.5]);
+    for(let i=5;i<d*.45;i+=2.6)line([x+w,y+i,z+h-6],[x+w,y+i,z+h*.57],navy,.85);
+    for(let i=1;i<3;i++)line([x+4,y+d,z+2+i*2],[x+w*.38,y+d,z+2+i*2],navy,1);
+  }
+  function bollard(x,y){
+    box(x-2,y-2,0,10,10,3,charcoal);
+    box(x,y,3,6,6,29,yellow);
+    for(let i of [14,23])box(x,y,i,6,6,4,charcoal);
+  }
+  // Survey lines, floor and joint pattern.
+  for(let i=-1;i<11;i++){
+    line([i*36,-24],[i*36,314],'#7596bc38',.8);
+    line([-24,i*32],[394,i*32],'#7596bc38',.8);
+  }
+  flat(2,7,372,288,'#03102280',-22);
+  box(0,0,-18,366,284,14,charcoal);
+  box(0,0,-4,366,284,4,steel);
+  for(let i=1;i<8;i++){
+    line([i*46,0],[i*46,284],'#93abbe',.8);
+    line([0,i*40],[366,i*40],'#93abbe',.8);
+  }
+  for(let x=8;x<362;x+=15)line([x,284,-9],[x+5,284,-9],'#5d7c98',2);
+  for(let y=8;y<282;y+=15)line([366,y,-9],[366,y+5,-9],'#7894aa',2);
+  flat(188,3,110,281,'#496988');
+  for(let i of [190,294])flat(i,3,2.4,281,white);
+  for(let y=16;y<268;y+=21)flat(201,y,84,8,'#e1e9eb');
+  // Cladding and loading door
+  box(0,0,0,366,7,139,blue);
+  for(let i=1;i<366;i+=9)line([i,7,1],[i,7,137],'#4c6b8a',1);
+  for(let i of [1,88,174,305,358])box(i,5,0,7,7,142,steel);
+  box(0,3,135,366,10,7,steel);
+  for(let i of [22,109,323]){
+    box(i,8,90,25,3,32,charcoal);
+    for(let j=0;j<2;j++)box(i+2+j*12,11,92,10,1,28,steel);
+    box(i,12,105,25,1,1,blue);
+  }
+  box(181,9,0,124,5,117,charcoal);
+  box(187,14,0,112,2,111,cream);
+  for(let i=5;i<110;i+=6)line([187,16,i],[299,16,i],'#778fa5',1.25);
+  for(let x of [198,234,270])box(x,16,67,18,1,12,blue);
+  box(186,16,0,114,2,4,blue);
+  box(180,14,111,126,8,8,steel);
+  box(222,14,119,40,1,17,blue);
+  sign(232,15,122,white,13,'03');
+  box(312,10,36,13,4,23,cream);
+  box(314,14,47,9,2,8,blue);
+  box(315,14,40,3,2,3,yellow);
+  for(let x of [178,305])bollard(x,30);
+  // Racking with individual beams, labels and parcels
+  flat(6,23,79,244,'#0b1d3a44');
+  for(let y of [26,101,176,251])box(8,y,0,4,4,146,blue);
+  for(let k=0;k<3;k++){
+    let z=k*46+6;
+    box(9,26,z-5,58,229,5,blue);
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++){
+      if(k===2&&i===1 || k===1&&i===2&&j===0)continue;
+      let y=32+i*75+j*33;
+      parcel(14,y,z,45,31,[35,29,25,31][(i+j+k)%4],[cream,tan,steel,cream][(i+j+2*k)%4]);
+    }
+    box(64,27,z-4,5,228,5,yellow);
+    for(let i=0;i<3;i++)box(69,59+75*i,z-3,1,10,3,cream);
+  }
+  for(let y of [26,101,176,251]){
+    box(65,y,0,5,5,146,blue);
+    for(let z=9;z<145;z+=7)line([70,y+2,z],[70,y+2,z+2],white,1);
+    box(63,y-2,0,9,9,16,yellow);
+  }
+  for(let z of [1,47,93]){
+    line([10,256,z],[68,256,z+46],'#88a4bb',2.4);
+    line([10,256,z+46],[68,256,z],'#88a4bb',2.4);
+  }
+  box(9,25,144,61,231,3,blue);
+  // Marked space beyond the aisle
+  group('bay');
+  flat(82,110,101,120,'#1F6F5C');
+  for(let y of [110,226])flat(82,y,101,4,white);
+  for(let x of [82,179])flat(x,110,4,120,white);
+  end();
+  group('problem');
+  flat(197,112,92,111,'#a63446e6');
+  for(let y of [112,223])line([197,y],[289,y],white,2,'6 4');
+  end();
+  group('cargo');
+  flat(203,129,84,83,'#07142755');
+  for(let y of [132,162,192])box(205,y,0,76,10,7,tan);
+  for(let x=205;x<281;x+=10)box(x,131,7,8,72,3,tan);
+  for(let k=0;k<2;k++)for(let i=0;i<2;i++)for(let j=0;j<2;j++)
+    parcel(209+i*35,134+j*34,10+k*27,34,33,26,yellow);
+  end();
+  // Guardrail on the vehicle side
+  for(let y of [65,127,189,251]){
+    box(328,y-2,0,10,10,3,blue);
+    box(330,y,3,6,6,35,yellow);
+  }
+  for(let z of [16,36])box(330,65,z,6,192,4,yellow);
+  for(let i=0;i<5;i++)flat(350,74+i*34,4,19,white);
+  for(let x of [91,160])bollard(x,255);
+  return s;
+}
+
+const copy = {
+  ru:{
+    short:['Авось','Мне сказали','Я сам','Мы вместе'],series:'Культура безопасности',
+    lead:'Палета перекрыла проход на складе. Как поступят люди на каждой из четырёх стадий?',
+    roles:'Разобрать по ролям', axis:'Травматизм ↓', again:'Сравнить стадии',next:'Следующая стадия',
+    covey:'При чём здесь Стивен Кови?',book:'«Семь навыков высокоэффективных людей» ↗',
+    parallel:'У Кови человек сначала полагается на других, потом на себя, а со временем учится действовать вместе с другими. Похожий переход виден на второй, третьей и четвёртой стадиях кривой.',
+    compare:'Сравнить стадии на примере склада',
+    ideas:['У Кови нет отдельной реактивной стадии. В модели Брэдли это исходная ситуация, когда о риске вспоминают после происшествия.',
+      'Зависимость. Человек полагается на других. Работник ждёт указания мастера.',
+      'Независимость. Человек сам отвечает за свой выбор. Работник замечает проблему и берёт на себя её решение.',
+      'Взаимозависимость. Люди объединяют усилия. Соседние смены вместе меняют порядок разгрузки.'],
+    stages:[
+      ['На авось','«Всегда так ставили. Пока никто не споткнулся».','Работники привыкли обходить палету. Проход остаётся перекрытым.','Где риск?','Белая разметка обрывается у груза. Привычный обход скрывает проблему до первого происшествия.'],
+      ['Контроль мастера','«Мастер велел убрать палету. Мы убрали».','Решение принял мастер. В следующую смену всё снова зависит от его проверки.','Кто решил?','Проход свободен, но для следующей поставки место по-прежнему не определено.'],
+      ['Личная ответственность','«Я сам заметил, что проход занят, и вызвал водителя погрузчика».','Проход свободен, как и на прошлой стадии. На этот раз сотрудник сам решил, что пора действовать.','Что изменилось?','Склад выглядит так же, как на второй стадии. Разница в том, кто первым взял ответственность.'],
+      ['Забота друг о друге','«Мы с соседней сменой выбрали место для палет и разметили его».','Обе смены знают, куда ставить груз. При следующей разгрузке проход останется свободным.','Что изменилось?','Зелёный контур обозначает согласованное место для груза. Изменился порядок работы обеих смен.']
+    ]
+  },
+  en:{
+    short:['Chance','I was told','I act','We act'],series:'Safety culture',lead:'A pallet is blocking a warehouse walkway. How do people respond at each of the four stages?',
+    roles:'Explore by role',axis:'Injury rate ↓',again:'Compare stages',next:'Next stage',
+    covey:'How does Covey fit in?', book:'Stephen R. Covey. The 7 Habits of Highly Effective People (Russian edition) ↗',
+    parallel:'Stephen Covey describes a person’s journey from dependence to independence and then to interdependence. Stages two through four of the Bradley Curve show a similar shift in how a team works.',
+    compare:'Compare the two models',
+    ideas:['Covey has no separate reactive stage. On the Bradley Curve, it describes a team that acts only after an incident.',
+      'Dependence. People rely on others. In the warehouse, a supervisor prompts the response.',
+      'Independence. People take ownership of their choices. The employee spots the problem and gets it resolved.',
+      'Interdependence. People combine their efforts. Both shifts agree on a new unloading routine.'],
+    stages:[
+      ['Chance','“We always put it there. No one’s tripped yet.”','People have got used to walking around the pallet. The walkway stays blocked.','What to notice','The white stripes disappear under the load. A familiar detour can hide a problem until an incident occurs.'],
+      ['Supervision','“The supervisor told us to clear the walkway, so we did.”','The supervisor made the call. The next shift depends on another inspection.','Who decided','The walkway is clear, but no one has agreed where the next delivery should go.'],
+      ['Ownership','“I saw the pallet and called the forklift operator myself.”','The employee got the walkway cleared before the supervisor arrived.','What changed','The warehouse looks just like stage two. The difference is who took responsibility.'],
+      ['Teamwork','“Both shifts agreed where pallets should go and marked the spot.”','Now both crews know where to put the next delivery to keep the walkway clear.','What changed','The green outline marks the agreed storage area. Both shifts have changed how they work.']
+    ]
+  }
+};
+const el=id=>document.getElementById(id);
+const stops=[...document.querySelectorAll('.choices button')];
+function showHint(on){
+  el('hotspot').setAttribute('aria-expanded',String(on));
+  el('spotGlyph').textContent=on?'−':'+';
+  el('observation').hidden=!on;
+}
+function setupStory(){
+  el('factory').innerHTML=depot();
+  el('hotspot').onclick=()=>showHint(el('observation').hidden);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')showHint(false)});
+  stops.forEach((b,i)=>{
+    b.onclick=()=>{stopTour();selectStage(i,true)};
+    b.onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      const j=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;
+      stops[j].click();stops[j].focus();
+    }
+  });
+  el('advance').onclick=()=>{
+    stopTour();
+    if(state.stage<3)selectStage(state.stage+1,true);
+    else{
+      document.querySelector('#covey details').open=true;
+      document.querySelector('#covey summary').focus({preventScroll:true});
+      el('covey').scrollIntoView({block:'start'});
+    }
+  };
+}
+function renderStory(){
+  const c=copy[state.lang],i=state.stage, a=c.stages[i];
+  els.stageTabs.setAttribute('aria-label',say().stageMenu);el('nav').setAttribute('aria-label',(state.lang==='ru'?'Разделы':'Sections'));el('curveSvg').setAttribute('aria-label',ui().heroTitle);
+  document.querySelectorAll('[data-copy]').forEach(n=>n.textContent=c[n.dataset.copy]);
+  document.querySelector('.rail').setAttribute('aria-label',ui().navStages);
+  document.querySelector('.depot').dataset.step=i;
+  el('storyHeading').textContent=ui().stageOf+' '+(i+1)+' / 4   ·   '+t().stages[i].name;
+  el('quote').textContent=a[1];
+  el('reason').textContent=a[2];
+  el('spotText').textContent=a[3];
+  el('observation').textContent=a[4];
+  el('advance').firstElementChild.textContent=i===3?c.again:c.next;
+  showHint(false);
+  stops.forEach((btn,n)=>{
+    btn.setAttribute('aria-pressed',String(i===n));
+    btn.setAttribute('aria-label',t().stages[n].name+' · '+c.short[n]+' · '+c.stages[n][0]);
+    btn.querySelector('span').innerHTML='<b>'+esc(t().stages[n].name)+'</b><small>'+esc(c.stages[n][0])+'</small><em>'+esc(c.short[n])+'</em>';
+  });
+  el('differences').innerHTML=c.ideas.map((idea,n)=>'<div><img alt="" width="32" height="32" src="'+stops[n].querySelector('img').src+'"><strong>'+esc(t().stages[n].name)+'</strong><p>'+esc(idea)+'</p></div>').join('');
+}
+
   function init() {
+    setupStory();
     cacheEls();
     buildEdges();
     state.lang = detectLang();
+    document.addEventListener('keydown', function(ev){
+     if(ev.key==='Escape' && els.burger.getAttribute('aria-expanded')==='true' && els.quizModal.hidden){
+       els.burger.click();els.burger.focus();
+     }
+    });
 
     renderStatic();
     initSound();
@@ -1248,6 +1345,7 @@
     renderTabs();
     renderNodes();
     renderSide();
+    renderStory();
     renderStagePanel();
     renderMech();
     renderCases();

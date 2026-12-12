@@ -13,11 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body id="top">
 
-  <a class="skip-link" href="#curve">К содержанию</a>
+  <a class="skip-link" href="#heroTitle">К содержанию</a>
 
   <div class="scroll-rail" aria-hidden="true"><span class="scroll-rail-fill" id="scrollProgress"></span></div>
 
@@ -25,7 +25,7 @@
   <header class="hdr" id="hdr">
     <div class="hdr-in">
       <a class="brand" href="#top">
-        <img class="brand-mark" src="assets/bp-logo-gold.png" alt="Best Practice" width="52" height="52">
+        <img class="brand-mark" src="assets/bp-logo-gold.png" alt="Best Practice" width="60" height="60">
         <span class="brand-rule" aria-hidden="true"></span>
         <span class="brand-slogan" data-i18n="slogan"></span>
       </a>
@@ -67,28 +67,67 @@
   <main>
     <!-- ============ hero ============ -->
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <img class="hero-registry hero-registry-1" src="assets/elements/registry-mark_gold.svg" alt="" aria-hidden="true">
-      <img class="hero-registry hero-registry-2" src="assets/elements/registry-mark_white.svg" alt="" aria-hidden="true">
-      <img class="hero-registry hero-registry-3" src="assets/elements/registry-mark_gold.svg" alt="" aria-hidden="true">
-
-      <div class="wrap hero-in">
-        <p class="kicker kicker-on-dark reveal" data-i18n="heroKicker"></p>
-        <h1 class="hero-title reveal" id="heroTitle" data-i18n="heroTitle"></h1>
-        <img class="hero-comb reveal" src="assets/elements/gear-edge_comb_gold.svg" alt="" aria-hidden="true">
-        <p class="hero-lead reveal" data-i18n="heroLead"></p>
-
-        <div class="hero-cta reveal">
-          <button type="button" class="btn btn-gold" data-quiz-open data-i18n="ctaTest"></button>
-          <a class="btn btn-ghost-light" href="#curve" data-i18n="ctaCurve"></a>
-        </div>
-
-        <div class="stat-row reveal" id="heroStats"></div>
+  <div class="wrap">
+    <div class="story">
+      <div class="storyIntro">
+        <p class="series" data-copy="series"></p>
+        <h1 id="heroTitle" data-i18n="heroTitle"></h1>
+        <p class="storyLead" data-copy="lead"></p>
       </div>
-
-      <svg class="edge edge-bottom" data-edge preserveAspectRatio="none" aria-hidden="true"></svg>
-    </section>
-
+      <figure class="depot">
+        <svg id="factory" viewBox="0 -6 712 478" aria-hidden="true"></svg>
+        <button id="hotspot" aria-expanded="false" aria-controls="observation">
+          <span id="spotGlyph" aria-hidden="true">+</span><span id="spotText"></span>
+        </button>
+        <figcaption id="observation" hidden></figcaption>
+      </figure>
+      <div class="response">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="storyHeading"></h2>
+          <p id="quote"></p>
+          <p id="reason"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-gold" id="advance"><span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+          <a href="#stages" data-copy="roles"></a>
+        </div>
+      </div>
+    </div>
+    <div class="rail" role="group">
+      <div class="mini">
+        <svg viewBox="0 0 1200 98" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 5 Q76 6 150 14 C247 25 340 51 450 57 S628 76 750 79 S951 88 1050 89 L1200 89 V98 H0Z" fill="#1e3a5f" opacity=".48"/>
+          <path d="M0 5 Q76 6 150 14 C247 25 340 51 450 57 S628 76 750 79 S951 88 1050 89 L1200 89" fill="none" stroke="#D4AF37" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span data-copy="axis"></span>
+      </div>
+      <div class="choices">
+        <button type="button"><i></i><img src="icons/beacon.svg" alt=""><span></span></button>
+        <button type="button"><i></i><img src="icons/inspection.svg" alt=""><span></span></button>
+        <button type="button"><i></i><img src="icons/shield.svg" alt=""><span></span></button>
+        <button type="button"><i></i><img src="icons/crew.svg" alt=""><span></span></button>
+      </div>
+    </div>
+  </div>
+  <svg class="edge edge-bottom" data-edge preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+<section class="wrap covey" id="covey">
+  <div class="further">
+    <img class="book" src="icons/book.svg" alt=""><div>
+      <h2 data-copy="covey"></h2>
+      <a id="publisher" href="https://alpinabook.ru/catalog/book-7-navykov-vysokoeffektivnykh-lyudey/" target="_blank" rel="noopener noreferrer" data-copy="book"></a>
+    </div>
+  </div>
+  <div>
+    <p data-copy="parallel"></p>
+  </div>
+    <details>
+      <summary data-copy="compare"></summary>
+      <div id="differences"></div>
+      <div class="sources"><a href="https://www.franklincovey.com/courses/the-7-habits/" target="_blank" rel="noopener noreferrer">FranklinCovey ↗</a>
+      <a href="https://www.consultdss.com/transform-culture/dss-bradley-curve/" target="_blank" rel="noopener noreferrer">dss⁺ Bradley Curve ↗</a></div>
+    </details>
+</section>
     <!-- ============ curve ============ -->
     <section class="sec sec-paper curve-sec" id="curve" aria-labelledby="curveHeading">
       <div class="wrap">
@@ -99,7 +138,7 @@
 
         <div class="curve-card reveal">
           <div class="curve-toolbar">
-            <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="Стадии"></div>
+            <div class="stage-tabs" id="stageTabs" role="group" aria-label="Стадии"></div>
             <div class="curve-switches">
               <button type="button" class="chip" id="toggleProd" aria-pressed="true">
                 <span class="chip-swatch chip-swatch-prod" aria-hidden="true"></span>
@@ -137,7 +176,7 @@
             <aside class="curve-side" id="curveSide"></aside>
           </div>
 
-          <div class="rule-block">
+          <div class="rule-block" aria-hidden="true">
             <p class="rule-label" data-i18n="maturityLabel"></p>
             <div class="rule" id="maturityRule">
               <div class="rule-ticks" id="ruleTicks" aria-hidden="true"></div>
@@ -169,30 +208,20 @@
 
         <div class="stat-row stat-row-wide reveal" id="effectMetrics"></div>
 
-        <div class="mech-head">
-          <h3 class="sub-title sub-title-light reveal" data-i18n="effectMechHeading"></h3>
-          <p class="sec-lead sec-lead-light sec-lead-tight reveal" data-i18n="effectMechLead"></p>
-        </div>
-        <div class="mech-grid" id="mechGrid"></div>
+        <div class="mech-head"><h3 data-i18n="effectMechHeading"></h3></div><div class="mech-grid" id="mechGrid"></div>
 
-        <figure class="pull-quote reveal">
-          <blockquote data-i18n="effectQuote"></blockquote>
-          <figcaption data-i18n="effectQuoteAuthor"></figcaption>
-        </figure>
-      </div>
-      <svg class="edge edge-bottom" data-edge preserveAspectRatio="none" aria-hidden="true"></svg>
-    </section>
+        </div><svg class="edge edge-bottom" data-edge preserveAspectRatio="none" aria-hidden="true"></svg></section>
 
     <!-- ============ cases ============ -->
     <section class="sec sec-paper cases-sec" id="cases" aria-labelledby="casesHeading">
       <div class="wrap">
         <header class="sec-head">
-          <p class="kicker reveal" data-i18n="casesKicker"></p>
+
           <h2 class="sec-title reveal" id="casesHeading" data-i18n="casesHeading"></h2>
           <p class="sec-lead reveal" data-i18n="casesLead"></p>
         </header>
         <div class="cases-grid" id="casesGrid"></div>
-        <p class="fine-print reveal" data-i18n="casesDisclaimer"></p>
+
       </div>
     </section>
 
@@ -210,7 +239,7 @@
           <p class="fine-print fine-print-light reveal" data-i18n="quizDisclaimer"></p>
         </div>
         <div class="quiz-cta-visual reveal" aria-hidden="true">
-          <img src="assets/elements/loop_thin_gold.svg" alt="">
+          <img src="icons/notes.svg" alt="">
         </div>
       </div>
     </section>
@@ -243,7 +272,7 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="quizDialog">
 
       <div class="modal-head">
-        <div class="modal-head-text">
+        <img class="quizMark" src="icons/gauge.svg" alt=""><div class="modal-head-text">
           <p class="modal-step" id="modalStep"></p>
           <h2 class="modal-title" id="modalTitle"></h2>
         </div>
@@ -263,9 +292,9 @@
     </div>
   </div>
 
-  <script src="js/brand-shapes.js?v=5"></script>
-  <script src="js/sound.js?v=5"></script>
-  <script src="js/i18n.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/brand-shapes.js?v=6"></script>
+  <script src="js/sound.js?v=6"></script>
+  <script src="js/i18n.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
